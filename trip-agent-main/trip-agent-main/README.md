@@ -26,14 +26,14 @@ you   > Delhi
 ```
 
 ```text
-🚗 Getting there   529 km by road, about 7.1 hours                 (live, OpenStreetMap)
-🌨  Weather         -10°C at night, 8 cm snow on 13 Dec              (live, Open-Meteo)
-🏨 Where to stay   Hotel Greenfields 4.6★   ₹1,799/night on Agoda   (live, TripAdvisor)
+ Getting there   529 km by road, about 7.1 hours                 (live, OpenStreetMap)
+  Weather         -10°C at night, 8 cm snow on 13 Dec              (live, Open-Meteo)
+ Where to stay   Hotel Greenfields 4.6★   ₹1,799/night on Agoda   (live, TripAdvisor)
                    Orchard Greens 4.8★      ₹2,937/night on Agoda
-📅 Day by day      Mall Road → Solang Valley → Hadimba Temple → drive back
-💰 Budget          Stay ₹36,810 · Travel ₹25,392 · Food ₹28,800 · Local ₹16,800
+ Day by day      Mall Road → Solang Valley → Hadimba Temple → drive back
+ Budget          Stay ₹36,810 · Travel ₹25,392 · Food ₹28,800 · Local ₹16,800
                    TOTAL ₹1,18,582  =  ₹19,764 per person
-🎒 Pack            Thermals (-10°C) · Waterproof boots (snow) · Gloves (you feel cold easily)
+ Pack            Thermals (-10°C) · Waterproof boots (snow) · Gloves (you feel cold easily)
 ```
 
 ---
@@ -140,7 +140,7 @@ The LLM **cannot run code**. It only writes a request; our code does the work.
 
 ---
 
-## 🔧 The 7 tools
+##  The 7 tools
 
 | Tool | What it does | Data source | |
 |---|---|---|:-:|
@@ -227,17 +227,17 @@ flowchart TD
 ```text
 trip-agent/
 ├── app/
-│   ├── agent.py        🧠 the agent loop: think → act → observe
-│   ├── tools.py        🔧 the 7 tools, their validation and cache
-│   ├── llm.py          📞 Groq client: retry, backup model, circuit breaker
-│   ├── guardrails.py   🛡️ input, scope and output checks, rate limiter
-│   ├── memory.py       💾 conversation history + saved preferences
-│   ├── session.py      🔌 builds one agent per user session
-│   └── config.py       ⚙️ settings from .env
+│   ├── agent.py         the agent loop: think → act → observe
+│   ├── tools.py         the 7 tools, their validation and cache
+│   ├── llm.py           Groq client: retry, backup model, circuit breaker
+│   ├── guardrails.py    input, scope and output checks, rate limiter
+│   ├── memory.py        conversation history + saved preferences
+│   ├── session.py       builds one agent per user session
+│   └── config.py        settings from .env
 ├── tests/
-│   └── test_agent.py   ✅ 41 offline tests (fake LLM, fake APIs)
-├── chat.py             💬 terminal chat that shows every step
-├── main.py             🌐 FastAPI: POST /chat
+│   └── test_agent.py    41 offline tests (fake LLM, fake APIs)
+├── chat.py              terminal chat that shows every step
+├── main.py              FastAPI: POST /chat
 └── requirements.txt
 ```
 
