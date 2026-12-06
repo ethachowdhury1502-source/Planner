@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧭 Trip Planner Agent
+# Trip Planner Agent
 
 **An AI agent that plans a trip end to end using live data: route, weather, hotel prices, budget and packing list.**
 
@@ -14,7 +14,7 @@
 
 ---
 
-## ✨ What it does
+##  What it does
 
 You say where, when, from where and with how many people. The agent works out what
 data it needs, fetches it from live APIs, and returns a complete plan.
@@ -38,7 +38,7 @@ you   > Delhi
 
 ---
 
-## 🤔 Why build it
+## Why build it
 
 A plain LLM can't plan a real trip:
 
@@ -53,7 +53,7 @@ A plain LLM can't plan a real trip:
 
 ---
 
-## 🧠 Agent vs workflow
+##  Agent vs workflow
 
 A workflow follows steps fixed in code. An agent is given tools and a goal, and **the
 LLM chooses which tools to call, in what order, and when to stop.**
@@ -74,20 +74,20 @@ flowchart LR
 
 ---
 
-## 🔄 How one message flows through the system
+##  How one message flows through the system
 
 ```mermaid
 flowchart TD
-    U(["👤 User message"]) --> IN["🛡️ Input guard<br/><i>length · prompt injection</i>"]
-    IN -->|blocked| X1(["❌ Rejected"])
-    IN --> SC["🎯 Scope guard<br/><i>small LLM: is this about travel?</i>"]
-    SC -->|off-topic| X2(["🙅 Polite refusal"])
-    SC --> MEM["🧠 Load memory<br/><i>recent chat + saved preferences</i>"]
-    MEM --> LLM{"🤖 LLM thinks<br/>call a tool or answer?"}
-    LLM -->|"calls a tool"| T["🔧 Code runs the tool<br/><i>validates input · calls live API</i>"]
+    U([" User message"]) --> IN[" Input guard<br/><i>length · prompt injection</i>"]
+    IN -->|blocked| X1([" Rejected"])
+    IN --> SC["Scope guard<br/><i>small LLM: is this about travel?</i>"]
+    SC -->|off-topic| X2(["Polite refusal"])
+    SC --> MEM[" Load memory<br/><i>recent chat + saved preferences</i>"]
+    MEM --> LLM{"LLM thinks<br/>call a tool or answer?"}
+    LLM -->|"calls a tool"| T[" Code runs the tool<br/><i>validates input · calls live API</i>"]
     T -->|"result added to the chat"| LLM
-    LLM -->|"final answer"| OUT["✅ Output guard<br/><i>empty? wrong script?</i>"]
-    OUT --> R(["📋 Trip plan"])
+    LLM -->|"final answer"| OUT[" Output guard<br/><i>empty? wrong script?</i>"]
+    OUT --> R([" Trip plan"])
 
     style LLM fill:#fff4e5,stroke:#f5a623
     style T fill:#e8f4ff,stroke:#2b7de9
@@ -99,7 +99,7 @@ rounds, so it can never loop forever.
 
 ---
 
-## 🎬 One real query, step by step
+##  One real query, step by step
 
 ```mermaid
 sequenceDiagram
@@ -124,7 +124,7 @@ sequenceDiagram
     Tools-->>Agent: TOTAL ₹1,18,582
     Agent->>LLM: results
     LLM-->>Agent: final plan (no tool call, so stop)
-    Agent->>User: 📋 complete trip plan
+    Agent->>User:  complete trip plan
 ```
 
 ### How a tool call actually works
@@ -144,13 +144,13 @@ The LLM **cannot run code**. It only writes a request; our code does the work.
 
 | Tool | What it does | Data source | |
 |---|---|---|:-:|
-| `find_city` | Pins down the place (Manali means Himachal, not Tamil Nadu) | Open-Meteo Geocoding | 🟢 |
-| `get_route` | Road distance and driving time | OpenStreetMap (OSRM) | 🟢 live |
-| `get_weather` | Daily min/max, rain, snow, UV, altitude | Open-Meteo | 🟢 live |
-| `get_hotels` | Nightly prices of well-rated hotels for the dates | TripAdvisor via Xotelo | 🟢 live |
-| `estimate_budget` | Travel + stay + food + local + 10% buffer | Python calculator | 🧮 |
-| `save_preference` | Remembers a lasting fact ("feels cold easily") | `data/preferences.json` | 💾 |
-| `save_plan` | Saves the plan as Markdown | `data/plans/*.md` | 💾 |
+| `find_city` | Pins down the place (Manali means Himachal, not Tamil Nadu) | Open-Meteo Geocoding |
+| `get_route` | Road distance and driving time | OpenStreetMap (OSRM) |  live |
+| `get_weather` | Daily min/max, rain, snow, UV, altitude | Open-Meteo |  live |
+| `get_hotels` | Nightly prices of well-rated hotels for the dates | TripAdvisor via Xotelo |  live |
+| `estimate_budget` | Travel + stay + food + local + 10% buffer | Python calculator | 
+| `save_preference` | Remembers a lasting fact ("feels cold easily") | `data/preferences.json` | 
+| `save_plan` | Saves the plan as Markdown | `data/plans/*.md` | 
 
 All data APIs are **free and need no key**.
 
@@ -158,18 +158,18 @@ All data APIs are **free and need no key**.
 
 | Part of the plan | Status | Source |
 |---|:-:|---|
-| Weather | 🟢 Live | Open-Meteo forecast (up to 16 days ahead) |
-| Distance and drive time | 🟢 Live | OpenStreetMap routing |
-| Hotel prices | 🟢 Live | TripAdvisor meta-search (Booking.com, Agoda, Trip.com…) |
-| Fuel, food, local transport | 🟡 Estimate | Stated rates the user can override ("food 800 a day") |
-| Flights and trains | ⚪ Not included | No reliable free source (Amadeus closed its free tier in 2026) |
+| Weather |  Live | Open-Meteo forecast (up to 16 days ahead) |
+| Distance and drive time |  Live | OpenStreetMap routing |
+| Hotel prices |  Live | TripAdvisor meta-search (Booking.com, Agoda, Trip.com…) |
+| Fuel, food, local transport |  Estimate | Stated rates the user can override ("food 800 a day") |
+| Flights and trains |  Not included | No reliable free source (Amadeus closed its free tier in 2026) |
 
 The agent always says which numbers are live and which are estimates. **It never
 invents a price.**
 
 ---
 
-## 🛡️ Guardrails and safety
+## Guardrails and safety
 
 ```mermaid
 flowchart LR
@@ -192,7 +192,7 @@ flowchart LR
 
 ---
 
-## 💾 Memory
+## Memory
 
 | | Short-term | Long-term |
 |---|---|---|
@@ -203,7 +203,7 @@ flowchart LR
 
 ---
 
-## ⚡ Reliability
+## Reliability
 
 ```mermaid
 flowchart TD
@@ -222,7 +222,7 @@ flowchart TD
 
 ---
 
-## 🗂️ Project structure
+##  Project structure
 
 ```text
 trip-agent/
@@ -243,7 +243,7 @@ trip-agent/
 
 ---
 
-## 🚀 Quick start
+##  Quick start
 
 ```bash
 git clone https://github.com/saurabh27kashyap/trip-agent.git
@@ -287,7 +287,7 @@ pytest -q
 
 ---
 
-## 🧪 Lessons from testing
+##  Lessons from testing
 
 Every one of these came from a real run and now has a test:
 
@@ -306,14 +306,14 @@ Every one of these came from a real run and now has a test:
 
 ---
 
-## ⚠️ Known limits
+##  Known limits
 
 - Live hotel prices cover about 30 popular Indian destinations whose TripAdvisor ids were verified; other places use an estimated room rate.
 - The day-by-day sights come from the model's own knowledge and are marked "suggested". They can be outdated (for example, Rohtang Pass is often closed in winter).
 - Sessions and rate limits live in memory, so they are per process. A multi-server setup would move them to Redis.
 - Preferences are shared in one file. A multi-user version would key them by user id.
 
-## 🛣️ Roadmap
+##  Roadmap
 
 - [ ] Live flight prices (Google Flights via SerpApi)
 - [ ] Per-user preferences and Redis-backed sessions
@@ -323,6 +323,6 @@ Every one of these came from a real run and now has a test:
 
 <div align="center">
 
-Built by **Etha Chaudhary**
+Built by **Etha Chowdhury**
 
 </div>
